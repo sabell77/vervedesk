@@ -55,8 +55,8 @@ A cross-platform service-catalog management application built with **Flutter**, 
 
 1. **Clone the repository:**
 
-       git clone [https://github.com/](https://github.com/sabell77/vervedesk.git)
-       cd vervedesk
+    git clone https://github.com/sabell77/vervedesk.git
+    cd vervedesk
 
 2. **Install dependencies:**
 

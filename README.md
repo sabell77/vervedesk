@@ -51,21 +51,36 @@ A cross-platform service-catalog management application built with **Flutter**, 
 - [Flutter SDK](https://docs.flutter.dev/get-started/install) installed and configured
 - A configured Firebase project with **Email/Password Authentication** and **Cloud Firestore** enabled
 
-### Installation & Setup
+## Installation & Setup
+
+### Prerequisites
+
+- [Flutter SDK](https://docs.flutter.dev/get-started/install) installed and configured
+- A configured Firebase project with **Email/Password Authentication** and **Cloud Firestore** enabled
+
+### Steps
 
 1. **Clone the repository:**
 
-    git clone https://github.com/sabell77/vervedesk.git
-    cd vervedesk
+   ```bash
+   git clone https://github.com/sabell77/vervedesk.git
+   cd vervedesk
+   ```
 
 2. **Install dependencies:**
 
-       flutter pub get
+   ```bash
+   flutter pub get
+   ```
 
 3. **Run the application:**
 
-       flutter run
+   ```bash
+   flutter run
+   ```
 
 4. **Run automated tests:**
 
-       flutter test
+   ```bash
+   flutter test
+   ```

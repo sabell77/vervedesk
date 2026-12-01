@@ -25,6 +25,106 @@ class _ServicePageState extends State<ServicePage> {
     );
   }
 
+  // READ / DISPLAY FULL SERVICE DETAILS DIALOG
+  void _showServiceDetails(ServiceItem service) {
+    final iconMeta = ServiceItem.resolveIcon(service.iconKey);
+
+    showDialog<void>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        backgroundColor: Colors.white,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(20),
+        ),
+        title: Row(
+          children: [
+            Container(
+              padding: const EdgeInsets.all(10),
+              decoration: BoxDecoration(
+                color: iconMeta.color.withValues(alpha: 0.12),
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Icon(
+                iconMeta.icon,
+                color: iconMeta.color,
+                size: 26,
+              ),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    iconMeta.label,
+                    style: TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w600,
+                      color: iconMeta.color,
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    service.title,
+                    style: const TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
+                      color: Color(0xFF0F172A),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Divider(color: Color(0xFFE2E8F0)),
+            const SizedBox(height: 8),
+            const Text(
+              'Service Description',
+              style: TextStyle(
+                fontSize: 12,
+                fontWeight: FontWeight.w600,
+                color: Color(0xFF64748B),
+              ),
+            ),
+            const SizedBox(height: 6),
+            Text(
+              service.description,
+              style: const TextStyle(
+                fontSize: 15,
+                color: Color(0xFF334155),
+                height: 1.45,
+              ),
+            ),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () {
+              Navigator.pop(dialogContext);
+              _openServiceForm(existingService: service);
+            },
+            child: const Text(
+              'Edit',
+              style: TextStyle(color: Color(0xFF0D9488)),
+            ),
+          ),
+          FilledButton(
+            style: FilledButton.styleFrom(
+              backgroundColor: const Color(0xFF0D9488),
+            ),
+            onPressed: () => Navigator.pop(dialogContext),
+            child: const Text('Close'),
+          ),
+        ],
+      ),
+    );
+  }
+
   // CREATE & UPDATE MODAL FORM
   Future<void> _openServiceForm({ServiceItem? existingService}) async {
     final isEditing = existingService != null;
@@ -396,6 +496,7 @@ class _ServicePageState extends State<ServicePage> {
                     itemCount: services.length,
                     itemBuilder: (_, index) => _ServiceCard(
                       service: services[index],
+                      onTap: () => _showServiceDetails(services[index]),
                       onEdit: () => _openServiceForm(
                         existingService: services[index],
                       ),
@@ -405,10 +506,11 @@ class _ServicePageState extends State<ServicePage> {
                       : ListView.separated(
                     padding: const EdgeInsets.fromLTRB(16, 16, 16, 88),
                     itemCount: services.length,
-                    separatorBuilder: (_, __) =>
+                    separatorBuilder: (_, _) =>
                     const SizedBox(height: 12),
                     itemBuilder: (_, index) => _ServiceCard(
                       service: services[index],
+                      onTap: () => _showServiceDetails(services[index]),
                       onEdit: () => _openServiceForm(
                         existingService: services[index],
                       ),
@@ -427,11 +529,13 @@ class _ServicePageState extends State<ServicePage> {
 
 class _ServiceCard extends StatelessWidget {
   final ServiceItem service;
+  final VoidCallback onTap;
   final VoidCallback onEdit;
   final VoidCallback onDelete;
 
   const _ServiceCard({
     required this.service,
+    required this.onTap,
     required this.onEdit,
     required this.onDelete,
   });
@@ -447,82 +551,86 @@ class _ServiceCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(16),
         side: const BorderSide(color: Color(0xFFE2E8F0)),
       ),
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Container(
-              padding: const EdgeInsets.all(12),
-              decoration: BoxDecoration(
-                color: iconMeta.color.withValues(alpha: 0.12),
-                borderRadius: BorderRadius.circular(14),
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(16),
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Container(
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  color: iconMeta.color.withValues(alpha: 0.12),
+                  borderRadius: BorderRadius.circular(14),
+                ),
+                child: Icon(
+                  iconMeta.icon,
+                  color: iconMeta.color,
+                  size: 28,
+                ),
               ),
-              child: Icon(
-                iconMeta.icon,
-                color: iconMeta.color,
-                size: 28,
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      service.title,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
+                        color: Color(0xFF0F172A),
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      service.description,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        fontSize: 14,
+                        color: Color(0xFF475569),
+                        height: 1.35,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      iconMeta.label,
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                        color: iconMeta.color,
+                      ),
+                    ),
+                  ],
+                ),
               ),
-            ),
-            const SizedBox(width: 14),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+              Column(
                 children: [
-                  Text(
-                    service.title,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
-                      color: Color(0xFF0F172A),
+                  IconButton(
+                    tooltip: 'Edit Service',
+                    icon: const Icon(
+                      Icons.edit_outlined,
+                      color: Color(0xFF0D9488),
                     ),
+                    onPressed: onEdit,
                   ),
-                  const SizedBox(height: 4),
-                  Text(
-                    service.description,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      fontSize: 14,
-                      color: Color(0xFF475569),
-                      height: 1.35,
+                  IconButton(
+                    tooltip: 'Delete Service',
+                    icon: const Icon(
+                      Icons.delete_outline_rounded,
+                      color: Color(0xFFDC2626),
                     ),
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    iconMeta.label,
-                    style: TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w600,
-                      color: iconMeta.color,
-                    ),
+                    onPressed: onDelete,
                   ),
                 ],
               ),
-            ),
-            Column(
-              children: [
-                IconButton(
-                  tooltip: 'Edit Service',
-                  icon: const Icon(
-                    Icons.edit_outlined,
-                    color: Color(0xFF0D9488),
-                  ),
-                  onPressed: onEdit,
-                ),
-                IconButton(
-                  tooltip: 'Delete Service',
-                  icon: const Icon(
-                    Icons.delete_outline_rounded,
-                    color: Color(0xFFDC2626),
-                  ),
-                  onPressed: onDelete,
-                ),
-              ],
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "874883776183",
+    "project_id": "vervedesk-lab",
+    "storage_bucket": "vervedesk-lab.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:874883776183:android:9c30fdb964a850bd419732",
+        "android_client_info": {
+          "package_name": "com.example.vervedesk"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDy7QMd2q6ZzTvExrUN_POcRAvKkOoFDZg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
